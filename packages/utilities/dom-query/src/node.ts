@@ -123,3 +123,18 @@ export function getRootNode(node: Node): Document | ShadowRoot {
 
   return node.ownerDocument ?? document
 }
+
+if (typeof window !== "undefined") {
+  // @ts-expect-error
+  window.getActiveElement = () => getActiveElement(document)
+
+  // @ts-expect-error
+  window.logActiveElement = () => {
+    let intervalId = setInterval(() => {
+      console.log(getActiveElement(document))
+    }, 1000)
+    setTimeout(() => {
+      clearInterval(intervalId)
+    }, 10000)
+  }
+}

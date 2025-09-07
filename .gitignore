@@ -186,3 +186,8 @@ public/feed.xml
 ## Panda
 styled-system
 styled-system-studio
+
+# Agentic coding
+GEMINI.md
+CLAUDE.local.md
+.claude/settings.local.json
