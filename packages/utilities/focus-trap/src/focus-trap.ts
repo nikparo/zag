@@ -3,6 +3,7 @@
 
 import {
   addDomEvent,
+  contains,
   getActiveElement,
   getControlledElements,
   getDocument,
@@ -150,7 +151,7 @@ export class FocusTrap {
     const composedPath = typeof event?.composedPath === "function" ? event.composedPath() : undefined
     return this.state.containerGroups.findIndex(
       ({ container, tabbableNodes }) =>
-        container.contains(element) ||
+        contains(container, element) ||
         composedPath?.includes(container) ||
         tabbableNodes.find((node) => node === element) ||
         this.isControlledElement(container, element),
