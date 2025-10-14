@@ -23,10 +23,14 @@ export class Model {
     return clickOutside(this.page)
   }
 
-  checkAccessibility(selector: string = "[data-part=root]") {
+  checkAccessibility(selector?: string) {
     const { shadowHost } = this
-    const selectors = DOM_MODE === "shadow-dom" && shadowHost ? [shadowHost, selector] : [selector]
-    return a11y(this.page, selectors)
+    // In shadow-dom: use shadow host as selector, since querySelectorAll does not pierce shadow-dom
+    if (DOM_MODE === "shadow-dom" && shadowHost) {
+      return a11y(this.page, shadowHost)
+    }
+
+    return a11y(this.page, selector)
   }
 
   pressKey(key: string, times = 1) {
