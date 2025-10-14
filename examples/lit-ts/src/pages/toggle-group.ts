@@ -1,5 +1,5 @@
-import { html, unsafeCSS } from "lit"
-import { customElement } from "lit/decorators.js"
+import { html, LitElement, unsafeCSS } from "lit"
+import { customElement, property, query } from "lit/decorators.js"
 import { spread } from "@open-wc/lit-helpers"
 import * as toggleGroup from "@zag-js/toggle-group"
 import { toggleGroupControls, toggleGroupData } from "@zag-js/shared"
@@ -11,30 +11,46 @@ import { nanoid } from "nanoid"
 import { ControlsController } from "../lib/controls-controller"
 import { PageElement } from "../lib/page-element"
 
-@customElement("toggle-group-page")
-export class ToggleGroupPage extends PageElement {
+@customElement("toggle-group-element")
+export class ToggleGroupElement extends PageElement {
   static styles = unsafeCSS(styleComponent + styleLayout + stylePage)
 
-  private controls = new ControlsController(this, toggleGroupControls)
+  @property({ attribute: false })
+  service!: toggleGroup.Service
+
+  render() {
+    const api = toggleGroup.connect(this.service, normalizeProps)
+
+    return html`
+      <div ${spread(api.getRootProps())}>
+        ${toggleGroupData.map(
+          (item) => html`<button ${spread(api.getItemProps({ value: item.value }))}>${item.label}</button>`,
+        )}
+      </div>
+    `
+  }
+}
+
+@customElement("toggle-group-page")
+export class ToggleGroupPage extends LitElement {
+  protected createRenderRoot = () => this
   private machineId = nanoid(5)
+  private controls = new ControlsController(this, toggleGroupControls)
+
+  @query("toggle-group-element")
+  declare private toggleElement: ToggleGroupElement
 
   private machine = new MachineController(this, toggleGroup.machine, () => ({
-    getRootNode: () => this.shadowRoot || this.ownerDocument,
     id: this.machineId,
+    getRootNode: () => this.toggleElement?.shadowRoot || this.ownerDocument,
     ...this.controls.context,
   }))
 
   render() {
-    const api = toggleGroup.connect(this.machine.service, normalizeProps)
-
     return html`
       <main class="toggle-group">
         <button>Outside</button>
-        <div ${spread(api.getRootProps())}>
-          ${toggleGroupData.map(
-            (item) => html`<button ${spread(api.getItemProps({ value: item.value }))}>${item.label}</button>`,
-          )}
-        </div>
+        <toggle-group-element .service=${this.machine.service}></toggle-group-element>
       </main>
 
       <zag-toolbar .controls=${this.controls}>

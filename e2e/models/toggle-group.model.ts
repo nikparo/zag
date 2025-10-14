@@ -2,7 +2,7 @@ import { type Page, expect } from "@playwright/test"
 import { Model } from "./model"
 import { part } from "../_utils"
 
-const shadowHost = "toggle-group-page"
+const shadowHost = "toggle-group-element"
 
 type Item = "bold" | "italic" | "underline"
 

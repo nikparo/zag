@@ -2,7 +2,7 @@ import { expect, type Page } from "@playwright/test"
 import { testid } from "../_utils"
 import { Model } from "./model"
 
-const shadowHost = "popover-page"
+const shadowHost = "popover-element"
 
 export class PopoverModel extends Model {
   constructor(public page: Page) {
