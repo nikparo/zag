@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test"
 import { MenuNestedModel } from "./models/menu-nested.model"
-import { clickOutside, rect } from "./_utils"
+import { clickOutside, rect, testid } from "./_utils"
 
 let I: MenuNestedModel
 
@@ -59,13 +59,13 @@ test.describe("nested menu / keyboard typeahead", async () => {
     await expect(I.menu1.menu).toBeFocused()
 
     await I.page.keyboard.type("n")
-    await I.expectToBeHighlighted(I.getTestId("new-file"))
+    await I.expectToBeHighlighted(I.menu1.menu.locator(testid("new-file")))
 
     await I.page.keyboard.type("n")
-    await I.expectToBeHighlighted(I.getTestId("new-tab"))
+    await I.expectToBeHighlighted(I.menu1.menu.locator(testid("new-tab")))
 
     await I.page.keyboard.type("new w")
-    await I.expectToBeHighlighted(I.getTestId("new-win"))
+    await I.expectToBeHighlighted(I.menu1.menu.locator(testid("new-win")))
   })
 
   test("nested menu", async () => {
@@ -73,14 +73,14 @@ test.describe("nested menu / keyboard typeahead", async () => {
     await expect(I.menu1.menu).toBeFocused()
 
     await I.page.keyboard.type("m")
-    await I.expectToBeHighlighted(I.getTestId("more-tools"))
+    await I.expectToBeHighlighted(I.menu1.menu.locator(testid("more-tools")))
 
     // open submenu
     await I.page.keyboard.press("Enter")
     await I.expectSubmenuToBeFocused()
 
     await I.page.keyboard.type("s")
-    await I.expectToBeHighlighted(I.getTestId("switch-win"))
+    await I.expectToBeHighlighted(I.menu2.menu.locator(testid("switch-win")))
   })
 })
 
@@ -113,8 +113,8 @@ test.describe("nested menu / select item", () => {
     await I.menu1.subTrigger.hover()
     await I.menu2.subTrigger.hover()
 
-    await I.getTestId("playground").hover()
-    await I.getTestId("playground").click()
+    await I.menu2.host.locator(testid("playground")).hover()
+    await I.menu2.host.locator(testid("playground")).click()
     await I.expectAllMenusToBeClosed()
   })
 
@@ -151,7 +151,7 @@ test.describe("nested menu / pointer movement", async () => {
 
     await I.menu1.subTrigger.hover()
 
-    await I.getTestId("save-page").hover()
+    await I.menu1.menu.locator(testid("save-page")).hover()
     await I.menu1.subTrigger.hover()
 
     await expect(I.menu1.menu).toBeVisible()
@@ -175,7 +175,7 @@ test.describe("nested menu / pointer movement", async () => {
     await I.menu2.trigger.hover()
     await expect(I.menu2.menu).toBeVisible()
 
-    const menuitem = I.getTestId("new-tab")
+    const menuitem = I.menu1.host.locator(testid("new-tab"))
 
     // FIXME: .hover() causes "subtree intercepts pointer events" error in shadow-dom
     await menuitem.hover()
@@ -185,6 +185,6 @@ test.describe("nested menu / pointer movement", async () => {
     await expect(I.menu2.menu).toBeHidden()
     await expect(I.menu1.menu).toBeVisible()
     await expect(I.menu1.menu).toBeFocused()
-    await I.expectToBeHighlighted(I.getTestId("new-tab"))
+    await I.expectToBeHighlighted(I.menu1.menu.locator(testid("new-tab")))
   })
 })

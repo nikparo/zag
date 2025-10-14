@@ -1,52 +1,59 @@
 import { expect, type Locator, type Page } from "@playwright/test"
 import { Model } from "./model"
-import { testid } from "../_utils"
+import { a11y, DOM_MODE, testid } from "../_utils"
 
 export class MenuNestedModel extends Model {
-  constructor(
-    public page: Page,
-    shadowHost = "menu-nested-page",
-  ) {
-    super(page, shadowHost)
+  constructor(public page: Page) {
+    super(page)
   }
 
   goto(url = "/menu-nested") {
     return this.page.goto(url)
   }
 
-  getTestId(id: string) {
-    return this.host.locator(testid(id))
+  checkAccessibility() {
+    return a11y(this.page, `menu-element[data-testid="root-menu"]`)
+  }
+
+  // Helper to get a specific menu element host by data-testid
+  private getMenuHost(menuTestId: string) {
+    if (DOM_MODE === "shadow-dom") {
+      return this.page.locator(`menu-element[data-testid="${menuTestId}"]`)
+    }
+    return this.page
   }
 
   get menu1() {
+    const host = this.getMenuHost("root-menu")
     return {
-      trigger: this.getTestId("trigger"),
-      menu: this.getTestId("menu"),
-      subTrigger: this.getTestId("more-tools"),
+      host,
+      trigger: this.page.locator(testid("trigger")), // Trigger is always in light DOM
+      menu: host.locator(testid("menu")),
+      subTrigger: host.locator(testid("more-tools")),
     }
   }
 
   get menu2() {
+    const host = this.getMenuHost("sub-menu")
     return {
-      trigger: this.getTestId("more-tools"),
-      menu: this.getTestId("more-tools-submenu"),
-      subTrigger: this.getTestId("open-nested"),
+      host,
+      trigger: this.getMenuHost("root-menu").locator(testid("more-tools")),
+      menu: host.locator(testid("more-tools-submenu")),
+      subTrigger: host.locator(testid("open-nested")),
     }
   }
 
   get menu3() {
+    const host = this.getMenuHost("sub2-menu")
     return {
-      trigger: this.getTestId("open-nested"),
-      menu: this.getTestId("open-nested-submenu"),
+      host,
+      trigger: this.getMenuHost("sub-menu").locator(testid("open-nested")),
+      menu: host.locator(testid("open-nested-submenu")),
     }
   }
 
   async expectToBeHighlighted(locator: Locator) {
     await expect(locator).toHaveAttribute("data-highlighted", "")
-  }
-
-  async expectItemToBeHighlighted(id: string) {
-    return this.expectToBeHighlighted(this.getTestId(id))
   }
 
   async navigateToSubmenuTrigger() {

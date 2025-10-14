@@ -1,5 +1,5 @@
-import { html, unsafeCSS } from "lit"
-import { customElement } from "lit/decorators.js"
+import { html, LitElement, unsafeCSS } from "lit"
+import { customElement, property, query } from "lit/decorators.js"
 import { spread } from "@open-wc/lit-helpers"
 import * as menu from "@zag-js/menu"
 import { menuData } from "@zag-js/shared"
@@ -10,27 +10,66 @@ import { MachineController, normalizeProps } from "@zag-js/lit"
 import { nanoid } from "nanoid"
 import { PageElement } from "../lib/page-element"
 
-@customElement("menu-nested-page")
-export class MenuNestedPage extends PageElement {
+@customElement("menu-element")
+export class MenuElement extends PageElement {
   static styles = unsafeCSS(styleComponent + styleLayout + stylePage)
 
+  @property({ attribute: false })
+  service!: menu.Service
+
+  @property({ attribute: false })
+  triggerItemProps?: any
+
+  @property({ type: Number })
+  level: number = 0
+
+  render() {
+    const api = menu.connect(this.service, normalizeProps)
+    const levelData = menuData[this.level]
+    const testIds = ["menu", "more-tools-submenu", "open-nested-submenu"]
+
+    return html`
+      <div ${spread(api.getPositionerProps())}>
+        <ul data-testid=${testIds[this.level]} ${spread(api.getContentProps())}>
+          ${levelData.map((item) => {
+            const props = item.trigger ? this.triggerItemProps : api.getItemProps({ value: item.value })
+            return html`<li key=${item.value} data-testid=${item.value} ${spread(props)}>${item.label}</li>`
+          })}
+        </ul>
+      </div>
+    `
+  }
+}
+
+@customElement("menu-nested-page")
+export class MenuNestedPage extends LitElement {
+  protected createRenderRoot = () => this
   private rootId = nanoid(5)
   private subId = nanoid(5)
   private sub2Id = nanoid(5)
 
+  @query('menu-element[data-testid="root-menu"]')
+  declare private rootElement: MenuElement
+
+  @query('menu-element[data-testid="sub-menu"]')
+  declare private subElement: MenuElement
+
+  @query('menu-element[data-testid="sub2-menu"]')
+  declare private sub2Element: MenuElement
+
   private rootMachine = new MachineController(this, menu.machine, () => ({
-    getRootNode: () => this.shadowRoot || this.ownerDocument,
     id: this.rootId,
+    getRootNode: () => this.rootElement?.shadowRoot || this.ownerDocument,
   }))
 
   private subMachine = new MachineController(this, menu.machine, () => ({
-    getRootNode: () => this.shadowRoot || this.ownerDocument,
     id: this.subId,
+    getRootNode: () => this.subElement?.shadowRoot || this.ownerDocument,
   }))
 
   private sub2Machine = new MachineController(this, menu.machine, () => ({
-    getRootNode: () => this.shadowRoot || this.ownerDocument,
     id: this.sub2Id,
+    getRootNode: () => this.sub2Element?.shadowRoot || this.ownerDocument,
   }))
 
   protected firstUpdated() {
@@ -54,46 +93,30 @@ export class MenuNestedPage extends PageElement {
     const triggerItemProps = root.getTriggerItemProps(sub)
     const triggerItem2Props = sub.getTriggerItemProps(sub2)
 
-    const [level1, level2, level3] = menuData
-
     return html`
       <main>
-        <div>
-          <button data-testid="trigger" ${spread(root.getTriggerProps())}>Click me</button>
+        <button data-testid="trigger" ${spread(root.getTriggerProps())}>Click me</button>
 
-          <!-- Portal -->
-          <div ${spread(root.getPositionerProps())}>
-            <ul data-testid="menu" ${spread(root.getContentProps())}>
-              ${level1.map((item) => {
-                const props = item.trigger ? triggerItemProps : root.getItemProps({ value: item.value })
-                return html` <li key=${item.value} data-testid=${item.value} ${spread(props)}>${item.label}</li> `
-              })}
-            </ul>
-          </div>
+        <!-- Portal -->
+        <menu-element
+          data-testid="root-menu"
+          .level=${0}
+          .service=${this.rootMachine.service}
+          .triggerItemProps=${triggerItemProps}
+        >
+        </menu-element>
 
-          <!-- Portal -->
-          <div ${spread(sub.getPositionerProps())}>
-            <ul data-testid="more-tools-submenu" ${spread(sub.getContentProps())}>
-              ${level2.map((item) => {
-                const props = item.trigger ? triggerItem2Props : sub.getItemProps({ value: item.value })
-                return html` <li key=${item.value} data-testid=${item.value} ${spread(props)}>${item.label}</li> `
-              })}
-            </ul>
-          </div>
+        <!-- Portal -->
+        <menu-element
+          data-testid="sub-menu"
+          .level=${1}
+          .service=${this.subMachine.service}
+          .triggerItemProps=${triggerItem2Props}
+        >
+        </menu-element>
 
-          <!-- Portal -->
-          <div ${spread(sub2.getPositionerProps())}>
-            <ul data-testid="open-nested-submenu" ${spread(sub2.getContentProps())}>
-              ${level3.map(
-                (item) => html`
-                  <li key=${item.value} data-testid=${item.value} ${spread(sub2.getItemProps({ value: item.value }))}>
-                    ${item.label}
-                  </li>
-                `,
-              )}
-            </ul>
-          </div>
-        </div>
+        <!-- Portal -->
+        <menu-element data-testid="sub2-menu" .level=${2} .service=${this.sub2Machine.service}> </menu-element>
       </main>
 
       <zag-toolbar .controls=${null}>
