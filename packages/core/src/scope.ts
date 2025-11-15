@@ -1,4 +1,4 @@
-import { getActiveElement, getDocument, isActiveElement } from "@zag-js/dom-query"
+import { getActiveElement, getDocument, getShadowHostRoot, isActiveElement } from "@zag-js/dom-query"
 import type { Scope } from "./types"
 
 export function createScope(props: Pick<Scope, "id" | "ids" | "getRootNode" | "getById">) {
@@ -6,8 +6,11 @@ export function createScope(props: Pick<Scope, "id" | "ids" | "getRootNode" | "g
   const getDoc = () => getDocument(getRootNode())
   const getWin = () => getDoc().defaultView ?? window
   const getActiveElementFn = () => getActiveElement(getRootNode())
-  const getById = <T extends Element = HTMLElement>(id: string) =>
-    (props.getById?.(id) ?? getRootNode().getElementById(id)) as T | null
+  const getById = <T extends Element = HTMLElement>(id: string) => {
+    const root = getRootNode()
+    const el = root.getElementById(id) ?? getShadowHostRoot(root)?.getElementById(id)
+    return (el || null) as T | null
+  }
   return {
     ...props,
     getRootNode,

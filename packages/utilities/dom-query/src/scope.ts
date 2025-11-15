@@ -1,5 +1,5 @@
 import { setElementValue } from "./form"
-import { getActiveElement, getDocument, isActiveElement } from "./node"
+import { getActiveElement, getDocument, getShadowHostRoot, isActiveElement } from "./node"
 import type { HTMLElementWithValue } from "./types"
 
 export interface ScopeContext {
@@ -14,8 +14,11 @@ export function createScope<T>(methods: T) {
     getWin: (ctx: ScopeContext) => dom.getDoc(ctx).defaultView ?? window,
     getActiveElement: (ctx: ScopeContext) => getActiveElement(dom.getRootNode(ctx)),
     isActiveElement,
-    getById: <T extends Element = HTMLElement>(ctx: ScopeContext, id: string) =>
-      (ctx.getById?.(id) ?? dom.getRootNode(ctx).getElementById(id)) as T | null,
+    getById: <T extends Element = HTMLElement>(ctx: ScopeContext, id: string) => {
+      const root = dom.getRootNode(ctx)
+      const el = root.getElementById(id) ?? getShadowHostRoot(root)?.getElementById(id)
+      return (el || null) as T | null
+    },
     setValue: <T extends HTMLElementWithValue>(elem: T | null, value: string | number | null | undefined) => {
       if (elem == null || value == null) return
       setElementValue(elem, value.toString())

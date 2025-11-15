@@ -131,6 +131,13 @@ export function getRootNode(node: Node): Document | ShadowRoot {
   return node.ownerDocument ?? document
 }
 
+export function getShadowHostRoot(root: Node): ShadowRoot | Document | undefined {
+  if (!isShadowRoot(root)) {
+    return
+  }
+  return getRootNode(root.host)
+}
+
 if (typeof window !== "undefined") {
   // @ts-expect-error
   window.getActiveElement = () => getActiveElement(document)
