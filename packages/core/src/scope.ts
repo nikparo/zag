@@ -6,7 +6,10 @@ export function createScope(props: Pick<Scope, "id" | "ids" | "getRootNode" | "g
   const getDoc = () => getDocument(getRootNode())
   const getWin = () => getDoc().defaultView ?? window
   const getActiveElementFn = () => getActiveElement(getRootNode())
-  const getById = <T extends Element = HTMLElement>(id: string) => {
+  const getById = <T extends Element = HTMLElement>(id: string): T | null => {
+    if (props.getById) {
+      return props.getById(id)
+    }
     const root = getRootNode()
     const el = root.getElementById(id) ?? getShadowHostRoot(root)?.getElementById(id)
     return (el || null) as T | null

@@ -15,6 +15,9 @@ export function createScope<T>(methods: T) {
     getActiveElement: (ctx: ScopeContext) => getActiveElement(dom.getRootNode(ctx)),
     isActiveElement,
     getById: <T extends Element = HTMLElement>(ctx: ScopeContext, id: string) => {
+      if (ctx.getById) {
+        return ctx.getById(id)
+      }
       const root = dom.getRootNode(ctx)
       const el = root.getElementById(id) ?? getShadowHostRoot(root)?.getElementById(id)
       return (el || null) as T | null
