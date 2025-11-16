@@ -181,16 +181,18 @@ function getPlacementImpl(referenceOrVirtual: MaybeRectElement, floating: MaybeE
     floating.style.setProperty("--x", `${x}px`)
     floating.style.setProperty("--y", `${y}px`)
 
+    let pointerEventsValue: "auto" | "none" = "auto"
+
     if (options.hideWhenDetached) {
       const isHidden = pos.middlewareData.hide?.referenceHidden
       if (isHidden) {
         floating.style.setProperty("visibility", "hidden")
-        floating.style.setProperty("pointer-events", "none")
+        pointerEventsValue = "none"
       } else {
         floating.style.removeProperty("visibility")
-        floating.style.removeProperty("pointer-events")
       }
     }
+    floating.style.setProperty("--pointer-events", pointerEventsValue)
 
     const contentEl = floating.firstElementChild
 
