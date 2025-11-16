@@ -145,7 +145,18 @@ if (typeof window !== "undefined") {
   // @ts-expect-error
   window.logActiveElement = () => {
     let intervalId = setInterval(() => {
-      console.log(getActiveElement(document))
+      const el = document.querySelector("toggle-element")
+      if (el instanceof HTMLElement) {
+        console.log("focusing", el)
+        el.focus()
+
+        const button = el.shadowRoot?.querySelector("button")
+        if (button instanceof HTMLElement) {
+          console.log("focusing", el, button)
+          button.focus()
+        }
+      }
+      console.log(getActiveElement(document), document.activeElement, document.activeElement?.shadowRoot)
     }, 1000)
     setTimeout(() => {
       clearInterval(intervalId)

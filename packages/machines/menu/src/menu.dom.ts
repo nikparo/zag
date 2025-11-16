@@ -23,9 +23,25 @@ export const getArrowEl = (ctx: Scope) => ctx.getById(getArrowId(ctx))
 export const getContextTriggerEl = (ctx: Scope) => ctx.getById(getContextTriggerId(ctx))
 
 export const getElements = (ctx: Scope) => {
+  const contentEl = getContentEl(ctx)
   const ownerId = CSS.escape(getContentId(ctx))
   const selector = `[role^="menuitem"][data-ownedby=${ownerId}]:not([data-disabled])`
-  return queryAll(getContentEl(ctx), selector)
+
+  // First try normal query
+  let items = queryAll(contentEl, selector)
+
+  // If no items found and contentEl has a slot, query slotted elements
+  if (items.length === 0 && contentEl) {
+    const slot = contentEl.querySelector("slot")
+    if (slot) {
+      const assigned = slot.assignedElements()
+      items = assigned.filter((el): el is HTMLElement => {
+        return el.matches(selector)
+      })
+    }
+  }
+
+  return items
 }
 
 export const getFirstEl = (ctx: Scope) => first(getElements(ctx))
