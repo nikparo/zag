@@ -34,4 +34,9 @@ export class MachineController<TSchema extends MachineSchema> implements Reactiv
   get service() {
     return this.machine.service
   }
+
+  // Expose subscribe for debugging/tracking
+  subscribe(callback: () => void) {
+    return this.machine.subscribe(callback)
+  }
 }

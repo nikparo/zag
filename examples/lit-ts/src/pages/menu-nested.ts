@@ -11,6 +11,18 @@ import { nanoid } from "nanoid"
 import { PageElement } from "../lib/page-element"
 import { createGetById } from "../lib/get-by-id"
 
+// Global state history tracker
+interface StateSnapshot {
+  timestamp: number
+  state: string
+  event: any
+  previousEvent: any
+  highlightedValue: string | null
+}
+
+const stateHistory: StateSnapshot[] = []
+;(window as any).__menuStateHistory = stateHistory
+
 @customElement("menu-element")
 export class MenuElement extends PageElement {
   static styles = unsafeCSS(styleComponent + styleLayout + stylePage)
@@ -140,6 +152,30 @@ export class MenuNestedPage extends LitElement {
 
     sub.setChild(this.sub2Machine.service)
     sub2.setParent(this.subMachine.service)
+
+    // Track state history for debugging
+    this.rootMachine.subscribe(() => {
+      const snapshot: StateSnapshot = {
+        timestamp: Date.now(),
+        state: this.rootMachine.service.state.get(),
+        event: this.rootMachine.service.event.current(),
+        previousEvent: this.rootMachine.service.event.previous(),
+        highlightedValue: this.rootMachine.service.context.get("highlightedValue"),
+      }
+      stateHistory.push(snapshot)
+
+      // Keep last 50 entries
+      if (stateHistory.length > 50) {
+        stateHistory.shift()
+      }
+
+      console.log("📊 State Update:", {
+        state: snapshot.state,
+        event: snapshot.event?.type,
+        previousEvent: snapshot.previousEvent?.type,
+        highlightedValue: snapshot.highlightedValue,
+      })
+    })
   }
 
   render() {

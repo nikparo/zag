@@ -17,6 +17,7 @@ import "./pages/dialog"
 import "./pages/dialog-nested"
 import "./pages/menu"
 import "./pages/menu-nested"
+import "./pages/menu-multi-test"
 import "./pages/menu-options"
 import "./pages/popover"
 import "./pages/radio-group"
@@ -76,6 +77,8 @@ export class ZagApp extends LitElement {
         return html`<menu-page class="component-page"></menu-page>`
       case "/menu-nested":
         return html`<menu-nested-page class="component-page"></menu-nested-page>`
+      case "/menu-multi-test":
+        return html`<menu-multi-test-page class="component-page"></menu-multi-test-page>`
       case "/menu-options":
         return html`<menu-options-page class="component-page"></menu-options-page>`
       case "/popover":
@@ -119,6 +122,7 @@ export class ZagApp extends LitElement {
         "/dialog-nested",
         "/menu",
         "/menu-nested",
+        "/menu-multi-test",
         "/menu-options",
         "/popover",
         "/radio-group",

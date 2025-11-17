@@ -1,4 +1,4 @@
-import { contains, isHTMLElement } from "@zag-js/dom-query"
+import { contains } from "@zag-js/dom-query"
 
 export type LayerType = "dialog" | "popover" | "menu" | "listbox" | (string & {})
 
@@ -70,13 +70,11 @@ export const layerStack = {
     return this.getNestedLayersByType(node, type).length
   },
   isInNestedLayer(node: HTMLElement, target: HTMLElement | EventTarget | null) {
-    // vue, nestedLayers is [{ node: target (ul#menu) }]
-    // zag, nestedLayers is [{ node: ul#menu more-tools-submenu}], target is menu-element sub-menu
     return this.getNestedLayers(node).some((layer) => {
       // Check if layer contains target
       if (contains(layer.node, target)) return true
-      // Check if target is a shadow host that contains the layer (shadow DOM case)
-      if (isHTMLElement(target) && target.shadowRoot && contains(target, layer.node)) return true
+      // // Check if target is a shadow host that contains the layer (shadow DOM case)
+      // if (isHTMLElement(target) && target.shadowRoot && contains(target, layer.node)) return true
       return false
     })
   },

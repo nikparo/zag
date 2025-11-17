@@ -84,6 +84,18 @@ export function contains(parent: Target, child: Target) {
     return true
   }
 
+  // NOTE: The code below is only needed IF composedPath is empty - likely because it's checked async or after the event compoleted!!!
+  // // Handle reverse case: parent is inside child's shadow root
+  // // This happens when event.target is retargeted to shadow host
+  // // (the originator element within the shadow dom is not visible outside the shadow dom, and event.target gets set to the host element)
+  // // but we're checking if an element inside that shadow root "contains" the host
+  // if (isHTMLElement(child) && child.shadowRoot) {
+  //   // TODO: Consider whether we should use a recursive contains call here due to potential shadow-root traversal
+  //   if (child.shadowRoot.contains(parent)) {
+  //     return true
+  //   }
+  // }
+
   return false
 }
 

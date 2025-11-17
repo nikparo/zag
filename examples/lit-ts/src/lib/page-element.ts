@@ -15,8 +15,11 @@ export class PageElement extends LitElement {
   constructor() {
     super()
 
+    const params = new URLSearchParams(globalThis.location.search)
+    const domMode = params.get("dom-mode")
+
     // Use Light DOM by default for CSS compatibility, unless explicitly testing Shadow DOM
-    if (DOM_MODE === "light-dom") {
+    if (DOM_MODE === "light-dom" || domMode === "light-dom") {
       this.createRenderRoot = () => this
     }
     // When DOM_MODE === 'shadow-dom', use default Lit behavior (Shadow DOM)

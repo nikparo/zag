@@ -52,6 +52,7 @@ export const routesData: RouteData[] = [
   { label: "Hover Card", path: "/hover-card" },
   { label: "Menu", path: "/menu" },
   { label: "Menu Nested", path: "/menu-nested" },
+  { label: "Menu Multi Test", path: "/menu-multi-test" },
   { label: "Menu With options", path: "/menu-options" },
   { label: "Context Menu", path: "/context-menu" },
   { label: "Number Input", path: "/number-input" },

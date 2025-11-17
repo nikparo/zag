@@ -170,6 +170,7 @@ function trackInteractOutsideImpl(node: MaybeElement, options: InteractOutsideOp
       const func = defer && !isTouchDevice() ? raf : (v: any) => v()
       const evt = clickEvent ?? event
       const composedPath = evt?.composedPath?.() ?? [evt?.target]
+      // console.log("handler", { composedPath, clickEvent, event })
       func(() => {
         const target = isInShadowRoot ? composedPath[0] : getEventTarget<HTMLElement>(event)
         if (!node || !isEventOutside(event, target)) return
