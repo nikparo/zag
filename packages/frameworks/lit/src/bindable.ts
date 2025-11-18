@@ -15,14 +15,14 @@ export function bindable<T>(props: () => BindableParams<T>): Bindable<T> {
 
   const controlled = () => props().value !== undefined
 
+  const getValue = () => (controlled() ? (props().value as T) : store.value)
+
   return {
     initial,
     ref: store,
-    get() {
-      return controlled() ? (props().value as T) : store.value
-    },
+    get: getValue,
     set(nextValue: T | ((prev: T) => T)) {
-      const prev = store.value
+      const prev = getValue()
       const next = isFunction(nextValue) ? nextValue(prev as T) : nextValue
 
       if (props().debug) {
