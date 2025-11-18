@@ -117,7 +117,7 @@ export function getParentNode(node: Node): Node {
 export function getRootNode(node: Node): Document | ShadowRoot {
   let result: Node
   try {
-    result = node.getRootNode({ composed: true })
+    result = node.getRootNode({ composed: false })
     if (isDocument(result) || isShadowRoot(result)) return result
   } catch {}
 
