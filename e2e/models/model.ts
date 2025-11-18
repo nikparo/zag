@@ -1,8 +1,15 @@
 import { expect, type Page } from "@playwright/test"
-import { a11y, clickOutside, clickViz, controls, repeat, retry } from "../_utils"
+import { a11y, clickOutside, clickViz, controls, DOM_MODE, repeat, retry } from "../_utils"
 
 export class Model {
-  constructor(public page: Page) {}
+  constructor(
+    public page: Page,
+    private shadowHost?: string,
+  ) {}
+
+  get host() {
+    return DOM_MODE === "shadow-dom" && this.shadowHost ? this.page.locator(this.shadowHost) : this.page
+  }
 
   get controls() {
     return controls(this.page)
@@ -16,8 +23,10 @@ export class Model {
     return clickOutside(this.page)
   }
 
-  checkAccessibility(selector?: string) {
-    return a11y(this.page, selector)
+  checkAccessibility(selector: string = "[data-part=root]") {
+    const { shadowHost } = this
+    const selectors = DOM_MODE === "shadow-dom" && shadowHost ? [shadowHost, selector] : [selector]
+    return a11y(this.page, selectors)
   }
 
   pressKey(key: string, times = 1) {
