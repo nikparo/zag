@@ -77,6 +77,13 @@ export function contains(parent: Target, child: Target) {
       next = next.parentNode || next.host
     }
   }
+
+  const { assignedSlot } = child
+  // TODO: Consider whether we should use a recursive contains call here due to potential shadow-root traversal
+  if (assignedSlot && parent.contains(assignedSlot)) {
+    return true
+  }
+
   return false
 }
 
@@ -117,7 +124,7 @@ export function getParentNode(node: Node): Node {
 export function getRootNode(node: Node): Document | ShadowRoot {
   let result: Node
   try {
-    result = node.getRootNode({ composed: true })
+    result = node.getRootNode({ composed: false })
     if (isDocument(result) || isShadowRoot(result)) return result
   } catch {}
 

@@ -1,5 +1,5 @@
 import { createMachine } from "@zag-js/core"
-import { raf, trackFormControl } from "@zag-js/dom-query"
+import { contains, raf, trackFormControl } from "@zag-js/dom-query"
 import * as dom from "./rating-group.dom"
 import type { RatingGroupSchema } from "./rating-group.types"
 
@@ -147,7 +147,7 @@ export const machine = createMachine<RatingGroupSchema>({
       isInteractive: ({ prop }) => !(prop("disabled") || prop("readOnly")),
       isHoveredValueEmpty: ({ context }) => context.get("hoveredValue") === -1,
       isValueEmpty: ({ context }) => context.get("value") <= 0,
-      isRadioFocused: ({ scope }) => !!dom.getControlEl(scope)?.contains(scope.getActiveElement()),
+      isRadioFocused: ({ scope }) => contains(dom.getControlEl(scope), scope.getActiveElement()),
     },
 
     effects: {
