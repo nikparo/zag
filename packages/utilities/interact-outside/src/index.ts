@@ -214,9 +214,9 @@ function trackInteractOutsideImpl(node: MaybeElement, options: InteractOutsideOp
   function onFocusin(event: FocusEvent) {
     //
     const func = defer ? raf : (v: any) => v()
+    const target = getEventTarget<HTMLElement>(event)
+
     func(() => {
-      const composedPath = event?.composedPath?.() ?? [event?.target]
-      const target = isInShadowRoot ? composedPath[0] : getEventTarget<HTMLElement>(event)
       if (!node || !isEventOutside(event, target)) return
 
       if (onFocusOutside || onInteractOutside) {
