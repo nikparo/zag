@@ -77,6 +77,13 @@ export function contains(parent: Target, child: Target) {
       next = next.parentNode || next.host
     }
   }
+
+  const { assignedSlot } = child
+  // TODO: Consider whether we should use a recursive contains call here due to potential shadow-root traversal
+  if (assignedSlot && parent.contains(assignedSlot)) {
+    return true
+  }
+
   return false
 }
 
