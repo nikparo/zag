@@ -62,8 +62,8 @@ export class LitMachine<T extends MachineSchema> {
     const self = this
 
     // create scope
-    const { id, ids, getRootNode } = runIfFn(userProps) as any
-    this.scope = createScope({ id, ids, getRootNode })
+    const { id, ids, getRootNode, getById } = runIfFn(userProps) as any
+    this.scope = createScope({ id, ids, getRootNode, getById })
 
     // create prop
     this.prop = (key) => {

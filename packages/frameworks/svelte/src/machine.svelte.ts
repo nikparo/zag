@@ -27,8 +27,8 @@ export function useMachine<T extends MachineSchema>(
   userProps: Partial<T["props"]> | (() => Partial<T["props"]>),
 ): Service<T> {
   const scope = $derived.by(() => {
-    const { id, ids, getRootNode } = access(userProps) as any
-    return createScope({ id, ids, getRootNode })
+    const { id, ids, getRootNode, getById } = access(userProps) as any
+    return createScope({ id, ids, getRootNode, getById })
   })
 
   const debug = (...args: any[]) => {

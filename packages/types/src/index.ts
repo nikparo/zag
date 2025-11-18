@@ -48,9 +48,13 @@ export interface CommonProperties {
    */
   id: string
   /**
-   * A root node to correctly resolve document in custom environments. E.x.: Iframes, Electron.
+   * A root node to correctly resolve document in custom environments. E.x.: Iframes, Electron, Shadow DOM.
    */
   getRootNode?: (() => ShadowRoot | Document | Node) | undefined
+  /**
+   * Custom id getter for when the id may be elsewhere than the root node
+   */
+  getById?: <T extends HTMLElement>(id: string) => T | null
 }
 
 export type Style = JSX.CSSProperties

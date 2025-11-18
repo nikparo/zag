@@ -4,6 +4,7 @@ import type { HTMLElementWithValue } from "./types"
 
 export interface ScopeContext {
   getRootNode?: (() => Document | ShadowRoot | Node) | undefined
+  getById?: <T extends Element = HTMLElement>(id: string) => T | null
 }
 
 export function createScope<T>(methods: T) {
@@ -14,7 +15,7 @@ export function createScope<T>(methods: T) {
     getActiveElement: (ctx: ScopeContext) => getActiveElement(dom.getRootNode(ctx)),
     isActiveElement,
     getById: <T extends Element = HTMLElement>(ctx: ScopeContext, id: string) =>
-      dom.getRootNode(ctx).getElementById(id) as T | null,
+      (ctx.getById?.(id) ?? dom.getRootNode(ctx).getElementById(id)) as T | null,
     setValue: <T extends HTMLElementWithValue>(elem: T | null, value: string | number | null | undefined) => {
       if (elem == null || value == null) return
       setElementValue(elem, value.toString())

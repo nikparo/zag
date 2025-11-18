@@ -62,8 +62,8 @@ export class VanillaMachine<T extends MachineSchema> {
     userProps: Partial<T["props"]> | (() => Partial<T["props"]>) = {},
   ) {
     // create scope
-    const { id, ids, getRootNode } = runIfFn(userProps) as any
-    this.scope = createScope({ id, ids, getRootNode })
+    const { id, ids, getRootNode, getById } = runIfFn(userProps) as any
+    this.scope = createScope({ id, ids, getRootNode, getById })
 
     // create prop
     const prop: PropFn<T> = (key) => {

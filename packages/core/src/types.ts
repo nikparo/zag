@@ -207,6 +207,7 @@ interface MachineBaseProps {
   id?: string | undefined
   ids?: Record<string, any> | undefined
   getRootNode?: (() => ShadowRoot | Document | Node) | undefined
+  getById?: <T extends HTMLElement>(id: string) => T | null
   [key: string]: any
 }
 

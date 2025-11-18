@@ -25,8 +25,8 @@ export function useMachine<T extends MachineSchema>(
   userProps: Partial<T["props"]> = {},
 ): Service<T> {
   const scope = useMemo(() => {
-    const { id, ids, getRootNode } = userProps as any
-    return createScope({ id, ids, getRootNode })
+    const { id, ids, getRootNode, getById } = userProps as any
+    return createScope({ id, ids, getRootNode, getById })
   }, [userProps])
 
   const debug = (...args: any[]) => {

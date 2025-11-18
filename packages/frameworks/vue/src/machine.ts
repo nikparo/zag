@@ -23,8 +23,8 @@ export function useMachine<T extends MachineSchema>(
   userProps: MaybeRef<Partial<T["props"]>> = {},
 ): Service<T> {
   const scope = __computed(() => {
-    const { id, ids, getRootNode } = toValue(userProps) as any
-    return createScope({ id, ids, getRootNode })
+    const { id, ids, getRootNode, getById } = toValue(userProps) as any
+    return createScope({ id, ids, getRootNode, getById })
   })
 
   const debug = (...args: any[]) => {
