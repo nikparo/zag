@@ -16,7 +16,7 @@ import type {
 } from "@zag-js/core"
 import { createScope, INIT_STATE, MachineStatus } from "@zag-js/core"
 import { subscribe } from "@zag-js/store"
-import { compact, identity, isEqual, isFunction, isString, runIfFn, toArray, warn } from "@zag-js/utils"
+import { compact, ensure, identity, isEqual, isFunction, isString, runIfFn, toArray, warn } from "@zag-js/utils"
 import { bindable } from "./bindable"
 import { createRefs } from "./refs"
 
@@ -111,15 +111,18 @@ export class LitMachine<T extends MachineSchema> {
       },
     }
 
-    this.computed = (key) =>
-      machine.computed?.[key]({
+    this.computed = (key) => {
+      ensure(machine.computed, () => `[zag-js] No computed object found on machine`)
+      const fn = machine.computed[key]
+      return fn({
         context: self.ctx as any,
         event: self.getEvent(),
         prop: self.prop,
         refs: self.refs,
         scope: self.scope,
         computed: self.computed as any,
-      }) ?? ({} as any)
+      })
+    }
 
     this.refs = createRefs(self.machine.refs?.({ prop: self.prop, context: self.ctx }) ?? {})
 
