@@ -9,16 +9,12 @@ import stylePage from "./page.css?inline"
 import { MachineController, normalizeProps } from "@zag-js/lit"
 import { nanoid } from "nanoid"
 import { ControlsController } from "../lib/controls-controller"
-import { LightDomElement } from "../lib/light-dom-element"
 import { getShadowRoot } from "../lib/get-shadow-root"
 
 // FIXME: Switch from api.open to Next Presence equivalent - for a11y etc.
 
-// Shadow-dom TODO:
-// - button-before should be outside, and trigger should be a slot
-
 @customElement("popover-element")
-export class PopoverElement extends LightDomElement {
+export class PopoverElement extends LitElement {
   static styles = unsafeCSS(styleComponent + styleLayout + stylePage)
 
   @property({ attribute: false })
@@ -29,8 +25,6 @@ export class PopoverElement extends LightDomElement {
 
     return html`
       <div data-part="root">
-        <button data-testid="button-before">Button :before</button>
-
         <button data-testid="popover-trigger" ${spread(api.getTriggerProps())}>
           Click me
           <div ${spread(api.getIndicatorProps())}>></div>
@@ -81,6 +75,7 @@ export class PopoverPage extends LitElement {
   render() {
     return html`
       <main class="popover">
+        <button data-testid="button-before">Button :before</button>
         <popover-element .service=${this.machine.service}></popover-element>
       </main>
 
