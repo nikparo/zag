@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test"
-import { a11y, clickOutside, clickViz, controls, DOM_MODE, repeat, retry } from "../_utils"
+import { a11y, clickOutside, clickViz, controls, repeat, retry } from "../_utils"
 
 export class Model {
   constructor(
@@ -8,7 +8,8 @@ export class Model {
   ) {}
 
   get host() {
-    return DOM_MODE === "shadow-dom" && this.shadowHost ? this.page.locator(this.shadowHost) : this.page
+    return this.page
+    // return this.shadowHost ? this.page.locator(this.shadowHost) : this.page
   }
 
   get controls() {
@@ -24,12 +25,6 @@ export class Model {
   }
 
   checkAccessibility(selector?: string) {
-    const { shadowHost } = this
-    // In shadow-dom: use shadow host as selector, since querySelectorAll does not pierce shadow-dom
-    if (DOM_MODE === "shadow-dom" && shadowHost) {
-      return a11y(this.page, shadowHost)
-    }
-
     return a11y(this.page, selector)
   }
 

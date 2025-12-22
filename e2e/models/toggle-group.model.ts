@@ -2,13 +2,17 @@ import { type Page, expect } from "@playwright/test"
 import { Model } from "./model"
 import { part } from "../_utils"
 
-const shadowHost = "toggle-group-element"
+const shadowHost = process.env.FRAMEWORK === "lit" ? "toggle-group-element" : undefined
 
 type Item = "bold" | "italic" | "underline"
 
 export class ToggleGroupModel extends Model {
   constructor(page: Page) {
     super(page, shadowHost)
+  }
+
+  get host() {
+    return shadowHost ? this.page.locator(shadowHost) : this.page
   }
 
   private __item(item: Item) {

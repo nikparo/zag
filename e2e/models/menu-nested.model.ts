@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from "@playwright/test"
 import { Model } from "./model"
-import { a11y, DOM_MODE, testid } from "../_utils"
+import { a11y, testid } from "../_utils"
 
 export class MenuNestedModel extends Model {
   constructor(public page: Page) {
@@ -17,10 +17,7 @@ export class MenuNestedModel extends Model {
 
   // Helper to get a specific menu element host by data-testid
   private getMenuHost(menuTestId: string) {
-    if (DOM_MODE === "shadow-dom") {
-      return this.page.locator(`menu-element[data-testid="${menuTestId}"]`)
-    }
-    return this.page
+    return this.page.locator(`menu-element[data-testid="${menuTestId}"]`).or(this.page.locator(""))
   }
 
   get menu1() {
