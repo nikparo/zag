@@ -9,10 +9,14 @@ import stylePage from "./page.css?inline"
 import { MachineController, normalizeProps } from "@zag-js/lit"
 import { nanoid } from "nanoid"
 import { ControlsController } from "../lib/controls-controller"
-import { PageElement } from "../lib/page-element"
+import { LightDomElement } from "../lib/light-dom-element"
+
+// Shadow-dom TODO:
+// - separate page and component
+// - provide header label and content sections as slots
 
 @customElement("checkbox-page")
-export class CheckboxPage extends PageElement {
+export class CheckboxPage extends LightDomElement {
   static styles = unsafeCSS(styleComponent + styleLayout + stylePage)
 
   private controls = new ControlsController(this, checkboxControls)

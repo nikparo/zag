@@ -7,10 +7,9 @@ import styleLayout from "@zag-js/shared/src/css/layout.css?inline"
 import stylePage from "./page.css?inline"
 import { MachineController, normalizeProps } from "@zag-js/lit"
 import { Bold, createElement } from "lucide"
-import { PageElement } from "../lib/page-element"
 
 @customElement("toggle-element")
-export class ToggleElement extends PageElement {
+export class ToggleElement extends LitElement {
   static styles = unsafeCSS(styleComponent + styleLayout + stylePage)
 
   @property({ attribute: false })

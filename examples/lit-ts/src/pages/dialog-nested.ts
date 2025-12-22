@@ -7,10 +7,14 @@ import styleLayout from "@zag-js/shared/src/css/layout.css?inline"
 import stylePage from "./page.css?inline"
 import { MachineController, normalizeProps } from "@zag-js/lit"
 import { nanoid } from "nanoid"
-import { PageElement } from "../lib/page-element"
+import { LightDomElement } from "../lib/light-dom-element"
+
+// Shadow-dom TODO:
+// - separate page and component
+// - provide content through slots
 
 @customElement("dialog-nested-page")
-export class DialogNestedPage extends PageElement {
+export class DialogNestedPage extends LightDomElement {
   static styles = unsafeCSS(styleComponent + styleLayout + stylePage)
 
   private machine1Id = nanoid(5)

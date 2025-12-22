@@ -9,13 +9,16 @@ import stylePage from "./page.css?inline"
 import { MachineController, normalizeProps } from "@zag-js/lit"
 import { nanoid } from "nanoid"
 import { ControlsController } from "../lib/controls-controller"
-import { PageElement } from "../lib/page-element"
+import { LightDomElement } from "../lib/light-dom-element"
 import { getShadowRoot } from "../lib/get-shadow-root"
 
 // FIXME: Switch from api.open to Next Presence equivalent - for a11y etc.
 
+// Shadow-dom TODO:
+// - button-before should be outside, and trigger should be a slot
+
 @customElement("popover-element")
-export class PopoverElement extends PageElement {
+export class PopoverElement extends LightDomElement {
   static styles = unsafeCSS(styleComponent + styleLayout + stylePage)
 
   @property({ attribute: false })

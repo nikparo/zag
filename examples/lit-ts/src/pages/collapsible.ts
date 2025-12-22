@@ -10,11 +10,15 @@ import stylePage from "./page.css?inline"
 import { MachineController, normalizeProps } from "@zag-js/lit"
 import { nanoid } from "nanoid"
 import { ControlsController } from "../lib/controls-controller"
-import { PageElement } from "../lib/page-element"
+import { LightDomElement } from "../lib/light-dom-element"
 import { ChevronDown, createElement } from "lucide"
 
+// Shadow-dom TODO:
+// - separate page and component
+// - provide label and content as slots
+
 @customElement("collapsible-page")
-export class CollapsiblePage extends PageElement {
+export class CollapsiblePage extends LightDomElement {
   static styles = unsafeCSS(styleComponent + styleKeyframes + styleLayout + stylePage)
 
   private controls = new ControlsController(this, collapsibleControls)

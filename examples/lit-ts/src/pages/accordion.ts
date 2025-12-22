@@ -10,10 +10,14 @@ import { MachineController, normalizeProps } from "@zag-js/lit"
 import { ArrowRight, createElement } from "lucide"
 import { nanoid } from "nanoid"
 import { ControlsController } from "../lib/controls-controller"
-import { PageElement } from "../lib/page-element"
+import { LightDomElement } from "../lib/light-dom-element"
+
+// Shadow-dom TODO:
+// - separate page and component
+// - provide header label and content sections as slots
 
 @customElement("accordion-page")
-export class AccordionPage extends PageElement {
+export class AccordionPage extends LightDomElement {
   static styles = unsafeCSS(styleComponent + styleLayout + stylePage)
 
   private controls = new ControlsController(this, accordionControls)

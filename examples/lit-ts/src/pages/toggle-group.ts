@@ -9,10 +9,9 @@ import stylePage from "./page.css?inline"
 import { MachineController, normalizeProps } from "@zag-js/lit"
 import { nanoid } from "nanoid"
 import { ControlsController } from "../lib/controls-controller"
-import { PageElement } from "../lib/page-element"
 
 @customElement("toggle-group-element")
-export class ToggleGroupElement extends PageElement {
+export class ToggleGroupElement extends LitElement {
   static styles = unsafeCSS(styleComponent + styleLayout + stylePage)
 
   @property({ attribute: false })

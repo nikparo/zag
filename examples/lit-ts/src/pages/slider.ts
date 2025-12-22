@@ -10,10 +10,10 @@ import { MachineController, normalizeProps } from "@zag-js/lit"
 import { nanoid } from "nanoid"
 import serialize from "form-serialize"
 import { ControlsController } from "../lib/controls-controller"
-import { PageElement } from "../lib/page-element"
+import { LightDomElement } from "../lib/light-dom-element"
 
 @customElement("slider-page")
-export class SliderPage extends PageElement {
+export class SliderPage extends LightDomElement {
   static styles = unsafeCSS(styleComponent + styleLayout + stylePage)
 
   private controls = new ControlsController(this, sliderControls)

@@ -8,7 +8,6 @@ import styleLayout from "@zag-js/shared/src/css/layout.css?inline"
 import stylePage from "./page.css?inline"
 import { MachineController, normalizeProps } from "@zag-js/lit"
 import { nanoid } from "nanoid"
-import { PageElement } from "../lib/page-element"
 import { createGetById } from "../lib/get-by-id"
 
 // Global state history tracker
@@ -24,7 +23,7 @@ const stateHistory: StateSnapshot[] = []
 ;(window as any).__menuStateHistory = stateHistory
 
 @customElement("menu-element")
-export class MenuElement extends PageElement {
+export class MenuElement extends LitElement {
   static styles = unsafeCSS(styleComponent + styleLayout + stylePage)
 
   @property({ attribute: false })
