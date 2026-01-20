@@ -11,6 +11,7 @@ export const props = createProps<TooltipProps>()([
   "closeOnClick",
   "dir",
   "disabled",
+  "getById",
   "getRootNode",
   "id",
   "ids",

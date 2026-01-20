@@ -3,6 +3,7 @@ import { createSplitProps } from "@zag-js/utils"
 import type { EditableProps } from "./editable.types"
 
 export const props = createProps<EditableProps>()([
+  "getById",
   "activationMode",
   "autoResize",
   "dir",

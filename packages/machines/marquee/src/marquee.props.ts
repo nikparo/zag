@@ -7,6 +7,7 @@ export const props = createProps<UserDefinedContext>()([
   "defaultPaused",
   "delay",
   "dir",
+  "getById",
   "getRootNode",
   "id",
   "ids",

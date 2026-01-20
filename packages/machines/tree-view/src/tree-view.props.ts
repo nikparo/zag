@@ -10,6 +10,7 @@ export const props = createProps<TreeViewProps>()([
   "expandOnClick",
   "defaultFocusedValue",
   "focusedValue",
+  "getById",
   "getRootNode",
   "id",
   "onExpandedChange",

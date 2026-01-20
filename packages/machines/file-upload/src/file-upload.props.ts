@@ -3,6 +3,7 @@ import { createSplitProps } from "@zag-js/utils"
 import type { ItemProps, FileUploadProps } from "./file-upload.types"
 
 export const props = createProps<FileUploadProps>()([
+  "getById",
   "accept",
   "acceptedFiles",
   "allowDrop",

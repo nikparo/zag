@@ -3,6 +3,7 @@ import { createSplitProps } from "@zag-js/utils"
 import type { ItemGroupLabelProps, ItemGroupProps, ItemProps, ComboboxProps } from "./combobox.types"
 
 export const props = createProps<ComboboxProps>()([
+  "getById",
   "allowCustomValue",
   "autoFocus",
   "closeOnSelect",

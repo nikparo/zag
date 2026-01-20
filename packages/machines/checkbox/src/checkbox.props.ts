@@ -3,6 +3,7 @@ import { createSplitProps } from "@zag-js/utils"
 import type { CheckboxProps } from "./checkbox.types"
 
 export const props = createProps<CheckboxProps>()([
+  "getById",
   "defaultChecked",
   "checked",
   "dir",

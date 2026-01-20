@@ -6,6 +6,7 @@ export const props = createProps<RadioGroupProps>()([
   "dir",
   "disabled",
   "form",
+  "getById",
   "getRootNode",
   "id",
   "ids",

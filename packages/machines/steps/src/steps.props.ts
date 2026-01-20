@@ -5,6 +5,7 @@ import type { StepsProps } from "./steps.types"
 export const props = createProps<StepsProps>()([
   "count",
   "dir",
+  "getById",
   "getRootNode",
   "id",
   "ids",

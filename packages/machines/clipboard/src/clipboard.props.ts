@@ -3,6 +3,7 @@ import type { IndicatorProps, ClipboardProps } from "./clipboard.types"
 import { createSplitProps } from "@zag-js/utils"
 
 export const props = createProps<ClipboardProps>()([
+  "getById",
   "getRootNode",
   "id",
   "ids",

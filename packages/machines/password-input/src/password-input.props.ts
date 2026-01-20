@@ -9,6 +9,7 @@ export const props = createProps<PasswordInputProps>()([
   "onVisibilityChange",
   "visible",
   "ids",
+  "getById",
   "getRootNode",
   "disabled",
   "invalid",

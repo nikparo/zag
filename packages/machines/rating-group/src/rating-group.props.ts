@@ -20,6 +20,7 @@ export const props = createProps<RatingGroupProps>()([
   "translations",
   "value",
   "defaultValue",
+  "getById",
 ])
 export const splitProps = createSplitProps<Partial<RatingGroupProps>>(props)
 

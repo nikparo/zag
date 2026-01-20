@@ -3,6 +3,7 @@ import { createSplitProps } from "@zag-js/utils"
 import type { CollapsibleProps } from "./collapsible.types"
 
 export const props = createProps<CollapsibleProps>()([
+  "getById",
   "dir",
   "disabled",
   "getRootNode",

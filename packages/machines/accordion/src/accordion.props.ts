@@ -15,6 +15,7 @@ export const props = createProps<AccordionProps>()([
   "orientation",
   "value",
   "defaultValue",
+  "getById",
 ])
 export const splitProps = createSplitProps<Partial<AccordionProps>>(props)
 

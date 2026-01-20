@@ -34,6 +34,7 @@ export const props = createProps<SelectProps>()([
   "required",
   "scrollToIndexFn",
   "value",
+  "getById",
 ])
 export const splitProps = createSplitProps<Partial<SelectProps>>(props)
 

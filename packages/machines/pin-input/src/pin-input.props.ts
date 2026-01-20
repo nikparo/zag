@@ -10,6 +10,7 @@ export const props = createProps<PinInputProps>()([
   "dir",
   "disabled",
   "form",
+  "getById",
   "getRootNode",
   "id",
   "ids",

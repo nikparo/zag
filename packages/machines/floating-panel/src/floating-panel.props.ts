@@ -3,6 +3,7 @@ import { createSplitProps } from "@zag-js/utils"
 import type { FloatingPanelProps, ResizeTriggerAxis, ResizeTriggerProps } from "./floating-panel.types"
 
 export const props = createProps<FloatingPanelProps>()([
+  "getById",
   "allowOverflow",
   "closeOnEscape",
   "defaultOpen",

@@ -6,6 +6,7 @@ export const props = createProps<ImageCropperProps>()([
   "id",
   "ids",
   "dir",
+  "getById",
   "getRootNode",
   "initialCrop",
   "minWidth",

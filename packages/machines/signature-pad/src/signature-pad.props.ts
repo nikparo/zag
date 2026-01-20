@@ -7,6 +7,7 @@ export const props = createProps<SignaturePadProps>()([
   "dir",
   "disabled",
   "drawing",
+  "getById",
   "getRootNode",
   "id",
   "ids",

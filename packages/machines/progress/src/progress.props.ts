@@ -4,6 +4,7 @@ import type { ProgressProps } from "./progress.types"
 
 export const props = createProps<ProgressProps>()([
   "dir",
+  "getById",
   "getRootNode",
   "id",
   "ids",

@@ -3,6 +3,7 @@ import { createSplitProps } from "@zag-js/utils"
 import type { DialogProps } from "./dialog.types"
 
 export const props = createProps<DialogProps>()([
+  "getById",
   "aria-label",
   "closeOnEscape",
   "closeOnInteractOutside",

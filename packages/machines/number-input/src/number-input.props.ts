@@ -11,6 +11,7 @@ export const props = createProps<NumberInputProps>()([
   "focusInputOnChange",
   "form",
   "formatOptions",
+  "getById",
   "getRootNode",
   "id",
   "ids",

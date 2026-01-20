@@ -5,6 +5,7 @@ import type { TimerProps } from "./timer.types"
 export const props = createProps<TimerProps>()([
   "autoStart",
   "countdown",
+  "getById",
   "getRootNode",
   "id",
   "ids",

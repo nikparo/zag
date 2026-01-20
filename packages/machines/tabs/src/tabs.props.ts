@@ -7,6 +7,7 @@ export const props = createProps<TabsProps>()([
   "composite",
   "deselectable",
   "dir",
+  "getById",
   "getRootNode",
   "id",
   "ids",

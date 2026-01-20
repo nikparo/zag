@@ -5,6 +5,7 @@ import type { NavigationMenuProps } from "./navigation-menu.types"
 export const props = createProps<NavigationMenuProps>()([
   "id",
   "dir",
+  "getById",
   "getRootNode",
   "value",
   "defaultValue",

@@ -9,6 +9,7 @@ export const props = createProps<QrCodeProps>()([
   "id",
   "encoding",
   "dir",
+  "getById",
   "getRootNode",
   "onValueChange",
   "pixelSize",

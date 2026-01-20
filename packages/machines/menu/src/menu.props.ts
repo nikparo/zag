@@ -10,6 +10,7 @@ export const props = createProps<MenuProps>()([
   "defaultHighlightedValue",
   "defaultOpen",
   "dir",
+  "getById",
   "getRootNode",
   "highlightedValue",
   "id",

@@ -3,6 +3,7 @@ import { createSplitProps } from "@zag-js/utils"
 import type { IndicatorProps, ItemProps, CarouselProps } from "./carousel.types"
 
 export const props = createProps<CarouselProps>()([
+  "getById",
   "dir",
   "getRootNode",
   "id",

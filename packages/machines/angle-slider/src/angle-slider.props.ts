@@ -18,6 +18,7 @@ export const props = createProps<AngleSliderProps>()([
   "step",
   "value",
   "defaultValue",
+  "getById",
 ])
 
 export const splitProps = createSplitProps<Partial<AngleSliderProps>>(props)

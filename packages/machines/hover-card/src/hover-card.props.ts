@@ -5,6 +5,7 @@ import type { HoverCardProps } from "./hover-card.types"
 export const props = createProps<HoverCardProps>()([
   "closeDelay",
   "dir",
+  "getById",
   "getRootNode",
   "id",
   "ids",

@@ -7,6 +7,7 @@ export const props = createProps<PopoverProps>()([
   "closeOnEscape",
   "closeOnInteractOutside",
   "dir",
+  "getById",
   "getRootNode",
   "id",
   "ids",

@@ -5,6 +5,7 @@ import type { ItemProps, ToggleGroupProps } from "./toggle-group.types"
 export const props = createProps<ToggleGroupProps>()([
   "dir",
   "disabled",
+  "getById",
   "getRootNode",
   "id",
   "ids",

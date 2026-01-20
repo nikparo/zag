@@ -5,6 +5,7 @@ import type { EllipsisProps, ItemProps, PaginationProps } from "./pagination.typ
 export const props = createProps<PaginationProps>()([
   "count",
   "dir",
+  "getById",
   "getRootNode",
   "id",
   "ids",

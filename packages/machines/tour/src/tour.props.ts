@@ -6,6 +6,7 @@ export const props = createProps<TourProps>()([
   "closeOnEscape",
   "closeOnInteractOutside",
   "dir",
+  "getById",
   "getRootNode",
   "id",
   "ids",

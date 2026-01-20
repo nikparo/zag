@@ -3,6 +3,7 @@ import { createSplitProps } from "@zag-js/utils"
 import type { BottomSheetProps } from "./bottom-sheet.types"
 
 export const props = createProps<BottomSheetProps>()([
+  "getById",
   "id",
   "ids",
   "dir",

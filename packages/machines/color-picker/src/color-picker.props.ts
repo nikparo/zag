@@ -10,6 +10,7 @@ import type {
 } from "./color-picker.types"
 
 export const props = createProps<ColorPickerProps>()([
+  "getById",
   "closeOnSelect",
   "dir",
   "disabled",

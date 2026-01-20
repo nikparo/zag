@@ -10,6 +10,7 @@ import type {
 } from "./date-picker.types"
 
 export const props = createProps<DatePickerProps>()([
+  "getById",
   "closeOnSelect",
   "dir",
   "disabled",

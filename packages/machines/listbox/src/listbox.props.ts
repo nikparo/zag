@@ -3,6 +3,7 @@ import { createSplitProps } from "@zag-js/utils"
 import type { ItemGroupLabelProps, ItemGroupProps, ItemProps, ListboxProps } from "./listbox.types"
 
 export const props = createProps<ListboxProps>()([
+  "getById",
   "collection",
   "defaultHighlightedValue",
   "defaultValue",

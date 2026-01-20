@@ -9,6 +9,7 @@ export const props = createProps<SliderProps>()([
   "disabled",
   "form",
   "getAriaValueText",
+  "getById",
   "getRootNode",
   "id",
   "ids",
